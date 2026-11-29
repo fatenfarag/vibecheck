@@ -25,6 +25,8 @@ return new class extends Migration
             $table->dateTime('created_at');
             $table->dateTime('updated_at');
 
+            $table->foreign(['organizer_user_id'], 'events_ibfk_1')->references(['id'])->on('users')->onUpdate('restrict')->onDelete('restrict');
+            
             $table->index(['organizer_user_id', 'status'], 'events_index_4');
             $table->index(['status', 'starts_at'], 'events_index_5');
         });

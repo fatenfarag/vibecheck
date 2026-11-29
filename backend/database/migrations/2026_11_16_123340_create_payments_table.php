@@ -28,6 +28,8 @@ return new class extends Migration
             $table->dateTime('created_at');
             $table->dateTime('updated_at');
 
+            $table->foreign(['order_id'], 'payments_ibfk_1')->references(['id'])->on('orders')->onUpdate('restrict')->onDelete('restrict');
+            
             $table->index(['order_id', 'status'], 'payments_index_26');
             $table->unique(['gateway', 'gateway_payment_id'], 'payments_index_27');
             $table->unique(['gateway', 'gateway_event_id'], 'payments_index_28');

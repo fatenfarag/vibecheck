@@ -20,6 +20,8 @@ return new class extends Migration
             $table->json('metadata')->nullable()->comment('Sanitized audit metadata only; never store passwords, tokens, QR secrets, card data, or provider secrets.');
             $table->dateTime('created_at');
             
+            $table->foreign(['actor_user_id'], 'audit_logs_ibfk_1')->references(['id'])->on('users')->onUpdate('restrict')->onDelete('restrict');
+            
             $table->index(['actor_user_id', 'created_at'], 'audit_logs_index_30');
             $table->index(['subject_type', 'subject_id', 'created_at'], 'audit_logs_index_31');
             $table->index(['action', 'created_at'], 'audit_logs_index_32');

@@ -23,6 +23,8 @@ return new class extends Migration
             $table->dateTime('created_at');
             $table->dateTime('updated_at');
 
+            $table->foreign(['attendee_user_id'], 'orders_ibfk_1')->references(['id'])->on('users')->onUpdate('restrict')->onDelete('restrict');
+
             $table->index(['attendee_user_id', 'status', 'created_at'], 'orders_index_10');
             $table->index(['status', 'reservation_expires_at'], 'orders_index_11');
             $table->unique(['attendee_user_id', 'idempotency_key'], 'orders_index_12');

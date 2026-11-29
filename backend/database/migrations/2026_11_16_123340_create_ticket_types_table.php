@@ -24,6 +24,8 @@ return new class extends Migration
             $table->dateTime('created_at');
             $table->dateTime('updated_at');
 
+            $table->foreign(['event_id'], 'ticket_types_ibfk_1')->references(['id'])->on('events')->onUpdate('restrict')->onDelete('restrict');
+
             $table->index(['event_id', 'is_active'], 'ticket_types_index_7');
             $table->unique(['event_id', 'name'], 'ticket_types_index_8');
             $table->index(['sales_starts_at', 'sales_ends_at'], 'ticket_types_index_9');
