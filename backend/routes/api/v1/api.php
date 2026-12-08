@@ -1,62 +1,71 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\EventGateStaffController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\OrderItemController;
+use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\TicketScanLogController;
+use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
+Route::middleware(['auth'])->group(function () {
+    Route::apiResource('users', UserController::class);
+    Route::apiResource('roles', RoleController::class);
 
-/****
- * Admin
- */
-Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', function () {
-        return 'Admin Dashboard';
-    })->name('dashboard');
+    Route::apiResource('event-gate-staffs', EventGateStaffController::class);
 
-    Route::get('/users', function (Request $request) {
-        return 'Manage Users';
-    })->name('users');
-})->middleware('auth:sanctum');
+    Route::apiResource('orders', OrderController::class);
 
+    Route::apiResource('order-items', OrderItemController::class);
 
-/***
- * Website
- */
-Route::get('/', function(){
-    return dd('Home Page');
+    Route::apiResource('payments', PaymentController::class);
+
+    Route::apiResource('audit-logs', AuditLogController::class);
+
+    Route::apiResource('ticket-scan-logs', TicketScanLogController::class);
 });
 
-Route::get('/about', function(){
-    return dd('About VibeCheck');
-});
+// /***
+//  * Website
+//  */
+// Route::get('/', function(){
+//     return dd('Home Page');
+// });
 
-Route::get('/FAQ', function(){
-    return dd('Frequently Asked Questions');
-});
+// Route::get('/about', function(){
+//     return dd('About VibeCheck');
+// });
 
-Route::get('/contactus', function(){
-    return dd('Contact our call center for inquiries');
-});
+// Route::get('/FAQ', function(){
+//     return dd('Frequently Asked Questions');
+// });
 
-Route::get('/matches', function(){
-    return dd('Al Ahly FC VS Zamalek SC');
-});
+// Route::get('/contactus', function(){
+//     return dd('Contact our call center for inquiries');
+// });
 
-Route::get('/events', function(){
-    return dd('Taha Desouky standup, Omar Khairat Concert');
-});
+// Route::get('/matches', function(){
+//     return dd('Al Ahly FC VS Zamalek SC');
+// });
 
-Route::get('/events/{event}', function(){
-    return dd('Taha Desouky standup');
-});
+// Route::get('/events', function(){
+//     return dd('Taha Desouky standup, Omar Khairat Concert');
+// });
 
-Route::post('/events/{event}', function(){
-    return dd('Taha Desouky standup');
-});
+// Route::get('/events/{event}', function(){
+//     return dd('Taha Desouky standup');
+// });
 
-Route::get('/cart', function(){
-    return dd('Proceed to the checkout');
-});
+// Route::post('/events/{event}', function(){
+//     return dd('Taha Desouky standup');
+// });
 
-Route::get('/cart', function(){
-    return dd('Proceed to the checkout');
-});
+// Route::get('/cart', function(){
+//     return dd('Proceed to the checkout');
+// });
+
+// Route::get('/cart', function(){
+//     return dd('Proceed to the checkout');
+// });

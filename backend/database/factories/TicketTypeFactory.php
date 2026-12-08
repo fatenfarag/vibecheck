@@ -16,7 +16,7 @@ class TicketTypeFactory extends Factory
             'event_id' => Event::factory(),
             'name' => fake()->name(),
             'description' => fake()->text(),
-            'price' => fake()->randomFloat(2, 0, 9999999999.99),
+            'price' => fake()->randomElement([200, 250, 400, 500, 1000, 1500]),
             'total_quantity' => fake()->randomNumber(),
             'sales_starts_at' => fake()->dateTime(),
             'sales_ends_at' => fake()->dateTime(),
